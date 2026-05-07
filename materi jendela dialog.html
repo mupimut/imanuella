@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Jendela Dialog Untuk Input</title>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #a18cd1);
+            color: white;
+            text-align: center;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            width: 300px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            z-index: 2;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 18px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            background: linear-gradient(to right, #ff9a9e, #a18cd1);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* footer */
+        .footer-box {
+            margin-top: 30px;
+            z-index: 2;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 25px;
+            background: linear-gradient(to right, #ff4d6d, #a18cd1);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-back:hover {
+            transform: scale(1.1);
+        }
+
+        /* bubble dekorasi */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 10s infinite ease-in-out;
+        }
+
+        .b1 { width: 100px; height: 100px; background: pink; top: 10%; left: 10%; }
+        .b2 { width: 70px; height: 70px; background: violet; bottom: 10%; right: 10%; }
+        .b3 { width: 60px; height: 60px; background: white; top: 50%; left: 80%; }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* sparkle */
+        .sparkle {
+            position: absolute;
+            font-size: 20px;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        .s1 { top: 20%; left: 30%; }
+        .s2 { bottom: 30%; left: 20%; }
+        .s3 { top: 40%; right: 25%; }
+
+        @keyframes twinkle {
+            from { opacity: 0.3; transform: scale(1); }
+            to { opacity: 1; transform: scale(1.3); }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- dekorasi -->
+    <div class="bubble b1"></div>
+    <div class="bubble b2"></div>
+    <div class="bubble b3"></div>
+
+    <div class="sparkle s1">✨</div>
+    <div class="sparkle s2">✨</div>
+    <div class="sparkle s3">✨</div>
+
+    <div class="card">
+        <h1>Halo 👋</h1>
+        <p id="hasil">Klik tombol di bawah untuk mulai</p>
+        <button onclick="tanyaNama()">Isi Nama</button>
+    </div>
+
+    <!-- footer -->
+    <div class="footer-box">
+        <a href="index.html" class="btn-back">⬅ Kembali ke Halaman Utama</a>
+    </div>
+
+    <script>
+        function tanyaNama() {
+            var nama = prompt("Siapa nama kamu?", "");
+            
+            if(nama) {
+                document.getElementById("hasil").innerHTML = 
+                "Selamat datang, <b>" + nama + "</b> 🎉";
+            } else {
+                document.getElementById("hasil").innerHTML = 
+                "Kamu belum memasukkan nama 😅";
+            }
+        }
+    </script>
+
+</body>
+</html>

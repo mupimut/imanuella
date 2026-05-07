@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <title>Latihan Materi JavaScript</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(
+                135deg,
+                #ff9a9e,
+                #fad0c4,
+                #fbc2eb,
+                #a18cd1
+            );
+        }
+
+        /* container utama */
+        .main-container {
+            width: 70%;
+            min-height: 100vh;
+            margin: 20px auto;
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #a18cd1;
+            margin-bottom: 25px;
+        }
+
+        .list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card {
+            padding: 18px;
+            border-radius: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .pink {
+            background: #ffd6e0;
+        }
+
+        .purple {
+            background: #e5dbff;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+            background: linear-gradient(to right, #ff9a9e, #a18cd1);
+            color: white;
+        }
+
+        .link-box {
+            display: none;
+            margin-top: 10px;
+            font-weight: normal;
+        }
+
+        .link-btn {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 20px;
+            background: #ff4d6d;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .link-btn:hover {
+            background: #e63956;
+        }
+
+        .info {
+            margin-top: 8px;
+            font-size: 14px;
+            color: #444;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-container">
+    <h1>🌸 List Latihan Materi JavaScript 🌸</h1>
+
+    <div class="list">
+
+        <div class="card pink" onclick="toggleLink('l1')">
+            Fungsi Output di JavaScript
+            <div id="l1" class="link-box">
+                <a href="materi fungsi output.html" class="link-btn">Buka Materi</a>
+            </div>
+        </div>
+
+        <div class="card purple" onclick="toggleLink('l2')">
+            Variabel dan Tipe Data
+            <div id="l2" class="link-box">
+                <a href="materi variabel.html" class="link-btn">Buka Materi</a>
+            </div>
+        </div>
+
+        <div class="card pink" onclick="toggleLink('l3')">
+            Jendela Dialog untuk Input
+            <div id="l3" class="link-box">
+                <a href="materi jendela dialog.html" class="link-btn">Buka Materi</a>
+            </div>
+        </div>
+
+        <div class="card purple" onclick="toggleLink('l4')">
+            Operator
+            <div id="l4" class="link-box">
+                <a href="materi operator.html" class="link-btn">Buka Materi</a>
+            </div>
+        </div>
+
+        <!-- percabangan + tambahan info -->
+        <div class="card pink" onclick="toggleLink('l5')">
+            Percabangan
+            <div id="l5" class="link-box">
+                <div class="info">
+                    Username: <b>admin</b><br>
+                    Password: <b>123</b>
+                </div>
+                <a href="materi percabangan.html" class="link-btn">Buka Materi</a>
+            </div>
+        </div>
+
+        <div class="card purple" onclick="toggleLink('l6')">
+            Perulangan
+            <div id="l6" class="link-box">
+                <a href="materi perulangan.html" class="link-btn">Buka Materi</a>
+            </div>
+        </div>
+
+        <div class="card pink" onclick="toggleLink('l7')">
+            Struktur Data Array
+            <div id="l7" class="link-box">
+                <a href="materi data array.html" class="link-btn">Buka Materi</a>
+            </div>
+        </div>
+
+        <div class="card purple" onclick="toggleLink('l8')">
+            Fungsi JavaScript
+            <div id="l8" class="link-box">
+                <a href="materi fungsi java.html" class="link-btn">Buka Materi</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function toggleLink(id) {
+    let el = document.getElementById(id);
+    el.style.display = (el.style.display === "block") ? "none" : "block";
+}
+</script>
+
+</body>
+</html>

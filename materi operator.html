@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <title>Operator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 15px;
+      width: 420px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+      color: #d6336c;
+      margin-bottom: 20px;
+    }
+
+    .section {
+      margin-bottom: 15px;
+    }
+
+    .row {
+      background: #fff0f6;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 15px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .true {
+      color: #2b8a3e;
+      font-weight: bold;
+    }
+
+    .false {
+      color: #c92a2a;
+      font-weight: bold;
+    }
+
+    /* tombol kembali */
+    .footer {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .btn-back {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 20px;
+      background: linear-gradient(to right, #ff9a9e, #a18cd1);
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-back:hover {
+      transform: scale(1.1);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>🔍 Perbandingan 2 Bilangan</h2>
+
+<script>
+  let a = Number(prompt("Masukkan bilangan pertama:"));
+  let b = Number(prompt("Masukkan bilangan kedua:"));
+
+  document.write('<div class="section">');
+  document.write('<div class="row"><b>a</b> = ' + a + '</div>');
+  document.write('<div class="row"><b>b</b> = ' + b + '</div>');
+  document.write('</div>');
+
+  function tampil(teks, nilai) {
+    let kelas = nilai ? "true" : "false";
+    document.write(
+      '<div class="row">' +
+      teks +
+      '<span class="' + kelas + '">' + nilai + '</span>' +
+      '</div>'
+    );
+  }
+
+  tampil("a < b", a < b);
+  tampil("a > b", a > b);
+  tampil("a == b", a == b);
+  tampil("a <= b", a <= b);
+  tampil("a >= b", a >= b);
+
+  document.write('<div class="section"></div>');
+
+  tampil("AND (a < b && a > 0)", a < b && a > 0);
+  tampil("OR (a < b || a > 0)", a < b || a > 0);
+  tampil("Negasi !(a < b)", !(a < b));
+  tampil("XOR (a < b ^ a > 0)", (a < b) ^ (a > 0));
+</script>
+
+  <!-- footer di dalam card -->
+  <div class="footer">
+    <a href="index.html" class="btn-back">⬅ Kembali ke Halaman Utama</a>
+  </div>
+
+</div>
+
+</body>
+</html>

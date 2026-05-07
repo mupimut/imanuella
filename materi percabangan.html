@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <title>Percabangan</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(
+                180deg,
+                #ff9a9e,
+                #fad0c4,
+                #fbc2eb,
+                #a18cd1
+            );
+            display: flex;
+            flex-direction: column; /* biar bisa tambah container bawah */
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            width: 340px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+
+        .box:hover {
+            transform: scale(1.02);
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: #a18cd1;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 12px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #a18cd1;
+            box-shadow: 0 0 5px #a18cd1;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            border-radius: 20px;
+            border: none;
+            background: linear-gradient(to right, #ff9a9e, #a18cd1);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .error {
+            color: #ff4d6d;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .hasil {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #6a0dad;
+        }
+
+        /* container bawah */
+        .footer-box {
+            margin-top: 20px;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 25px;
+            background: linear-gradient(to right, #ff4d6d, #a18cd1);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-back:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2> Login </h2>
+
+    <div id="login">
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <div class="error" id="error"></div>
+        <button onclick="login()">Login</button>
+    </div>
+
+    <div id="bayar" style="display:none;">
+        <h2>💰 Total Bayar</h2>
+        <input type="number" id="tb" placeholder="Masukkan Total Bayar">
+        <button onclick="hitung()">Hitung</button>
+        <div class="hasil" id="hasil"></div>
+    </div>
+</div>
+
+<!-- container bawah -->
+<div class="footer-box">
+    <a href="index.html" class="btn-back">⬅ Kembali ke Halaman Utama</a>
+</div>
+
+<script>
+    const userBenar = "admin";
+    const passBenar = "123";
+
+    function login() {
+        let user = document.getElementById("username").value;
+        let pass = document.getElementById("password").value;
+        let error = document.getElementById("error");
+
+        if (user !== userBenar) {
+            error.innerHTML = "Username salah!";
+        } else if (pass !== passBenar) {
+            error.innerHTML = "Password salah!";
+        } else {
+            error.innerHTML = "";
+            document.getElementById("login").style.display = "none";
+            document.getElementById("bayar").style.display = "block";
+        }
+    }
+
+    function hitung() {
+        let tb = Number(document.getElementById("tb").value);
+        let diskon = 0;
+
+        if (tb >= 1000000) {
+            diskon = tb * 0.20;
+        } else if (tb >= 850000) {
+            diskon = tb * 0.15;
+        } else if (tb >= 750000) {
+            diskon = tb * 0.10;
+        } else if (tb >= 500000) {
+            diskon = tb * 0.05;
+        } else {
+            diskon = 0;
+        }
+
+        let totalAkhir = tb - diskon;
+
+        document.getElementById("hasil").innerHTML =
+            "Diskon: Rp " + diskon +
+            "<br>Total Bayar Anda = Rp " + totalAkhir;
+    }
+</script>
+
+</body>
+</html>
